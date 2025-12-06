@@ -17,6 +17,7 @@ export class ListarM  implements OnInit, AfterViewInit {
   mascotas!: Mascotas[];
   loading = true;
   mascota = new Mascotas();
+  
 
 
   // El metodo ngAfterViewInit se ejecuta despues de que la vista se ha inicializado

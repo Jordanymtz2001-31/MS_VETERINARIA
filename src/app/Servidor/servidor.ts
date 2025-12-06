@@ -22,9 +22,12 @@ export class Servidor {
     return this.http.get<Clientes>(this.url + 'clientes/');
   }
 
+  //Observable nos permite observar la respuesta del servidor
   guardarCliente(cliente: Clientes): Observable<HttpResponse<Clientes>> {
     return this.http.post<Clientes>(this.url + 'clientes/', cliente, { observe: 'response' });
-    // El observe nos permite observar la respuesta completa del servidor
+    // El observe nos permite observar la respuesta completa del servidor 
+    //Y el responseType es el tipo de dato que esperamos recibir del servidor
+    
   }
 
   buscarCliente(id: number) {
@@ -40,7 +43,7 @@ export class Servidor {
     // El observe nos permite observar la respuesta completa del servidor
   }
 
-  detalleCliente(id: number) {
+  detalleCliente(id: number) {//El any es para que pueda devolver cualquier tipo de dato
     return this.http.get<any>(this.url + 'clientes/detalle_cliente/' + id + '/');
   }
 

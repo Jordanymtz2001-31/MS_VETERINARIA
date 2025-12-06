@@ -16,7 +16,8 @@ import { EditarR } from './Componentes/Responsables/editar-r/editar-r';
 import { EditarV } from './Componentes/Veterinarias/editar-v/editar-v';
 
 export const routes: Routes = [
-    // Rutas de Clientes
+    //Aquí van las rutas de la aplicación que viene del archivo app.ts
+    // Para unir las rutas con los componentes
     {
         path: 'listar-clientes',
         component: ListarC

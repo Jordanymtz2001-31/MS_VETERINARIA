@@ -7,10 +7,12 @@ import { Clientes } from '../../../Entidad/clientes';
 
 @Component({
   selector: 'app-listar-c',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule], //CommonModule para usar ngIf y ngFor
   templateUrl: './listar-c.html',
   styleUrl: './listar-c.css',
 })
+//El OnInit es un ciclo de vida del componente que se ejecuta al iniciar el componente
+//El AfterViewInit es un ciclo de vida del componente que se ejecuta despues de que la vista se ha inicializado
 export class ListarC  implements OnInit, AfterViewInit {
 
   constructor(private router:Router, private servidor: Servidor) { }
@@ -47,6 +49,7 @@ export class ListarC  implements OnInit, AfterViewInit {
     if(confirm('¿Esta seguro de que quiere eliminar el cliente?')){
       this.servidor.eliminarCliente(id).subscribe({
         next: () => {
+          // Actualizar la lista de clientes despues de eliminar uno
           this.clientes = this.clientes.filter((c) => c.id_cliente !== id);
         },
         error: (err) => console.error('Error  al eliminar al cliente:', err),
