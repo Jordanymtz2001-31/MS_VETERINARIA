@@ -33,8 +33,7 @@ export class EditarC implements OnInit {
       }
     });
   }
-
-  cargarCliente(id: number): void {
+cargarCliente(id: number): void {
     this.servicio.buscarCliente(id).subscribe({
       next: (data: any) => {
         this.cliente = Array.isArray(data) ? data[0] : data;
@@ -47,6 +46,7 @@ export class EditarC implements OnInit {
       }
     });
   }
+  
 
   editar() {
     this.servicio.editarCliente(this.cliente.id_cliente, this.cliente).subscribe(() => {
